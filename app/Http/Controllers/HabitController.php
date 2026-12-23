@@ -6,10 +6,8 @@ use App\Http\Requests\StoreHabitRequest;
 use App\Http\Requests\UpdateHabitRequest;
 use App\Http\Resources\HabitResource;
 use App\Models\Habit;
-use App\Models\HabitLog;
-use GuzzleHttp\Middleware;
 use Illuminate\Routing\Controllers\HasMiddleware;
-use Illuminate\Routing\Controllers\Middleware as ControllersMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\Auth;
 
 class HabitController extends Controller implements HasMiddleware
@@ -18,21 +16,13 @@ class HabitController extends Controller implements HasMiddleware
     {
         return [
             new Middleware("can:own,habit", except: ['index','store'])
-        ]
+        ];
     }
     
     public function index()
     {
-        // Token passado como parâmetro
-        // $token = request()->string('token');
-        // abort_unless($token == '0987', 403);
-
-        // Token passado no header
-        $token = request()->bearerToken();
-        abort_unless($token == '0987', 403);
-        
         request()->validate([
-            'with' => ['string', 'nullable', 'regex:/\b(?:logs|user) (?:.*\b(?:logs|user))?/i']
+            'with' => ['string', 'nullable', 'regex:/^(?:logs|user)(?:,(?:logs|user))*$/']
         ]);
         
         return HabitResource::collection(
@@ -52,7 +42,7 @@ class HabitController extends Controller implements HasMiddleware
     public function show(Habit $habit)
     {
         request()->validate([
-            'with' => ['string', 'nullable', 'regex:/\b(?:logs|user) (?:.*\b(?:logs|user))?/i']
+            'with' => ['string', 'nullable', 'regex:/^(?:logs|user)(?:,(?:logs|user))*$/']
         ]);
         
         $load = request()

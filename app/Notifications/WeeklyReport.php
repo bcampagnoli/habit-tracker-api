@@ -56,8 +56,8 @@ class WeeklyReport extends Notification
 
     public function getMap():string
     {
-        $habitNames = $this->habits->groupBy('habit_name')->keys()->map(fn($name) => str($name)->limit(20) . " |")->implode(' ');
-        $splitter = $this->habits->groupBy('habit_name')->keys()->map(fn($name) => "------------: |")->implode(' ');
+        $habitNames = $this->habits->groupBy('habit_id')->map(fn($logs) => str($logs->first()->habit_name)->limit(20) . " |")->implode(' ');
+        $splitter = $this->habits->groupBy('habit_id')->map(fn() => "------------: |")->implode(' ');
         $days = $this->habits->groupBy('log_date')->map(function($habit){
             $day = $habit->first()->log_date->format('D j');
             $logs = $habit->map(fn($item) => ($item->completed ? 'Ok' : 'X') . ' |')->implode(' ');

@@ -16,7 +16,7 @@ trait HasUuid
 
         static::updating(function(self $log) {
             if($log->isDirty('uuid')) {
-                $log->id = $log->getOriginal('uuid');
+                $log->uuid = $log->getOriginal('uuid');
             }
         });
     }

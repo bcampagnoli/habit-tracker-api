@@ -13,6 +13,13 @@ class HabitLog extends Model
     use HasFactory;
     use HasUuid;
 
+    protected function casts(): array
+    {
+        return [
+            'completed_at' => 'datetime',
+        ];
+    }
+
     public function habit(): BelongsTo
     {
         return $this->belongsTo(Habit::class);

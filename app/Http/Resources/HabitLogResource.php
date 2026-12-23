@@ -18,7 +18,7 @@ class HabitLogResource extends JsonResource
             'uuid' => $this->uuid,
             'completed_at' => $this->completed_at,
             'links' => [
-                'self' => route('api.habits.logs.destroy', [
+                'self' => route('api.habits.logs.show', [
                     'habit' => $this->habit->uuid,
                     'log' => $this->uuid
                 ]),
