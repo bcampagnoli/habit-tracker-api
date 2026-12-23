@@ -18,7 +18,7 @@ class Habit extends Model
     public function logs(): HasMany
     {
         return $this->hasMany(HabitLog::class)
-            ->shaperone('habit');
+            ->chaperone('habit');
     }
 
     public function user(): BelongsTo

@@ -2,20 +2,11 @@
 
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Mail;
 
 Route::get('/', fn(): array => [config('app.name')]);
 
-Route::get('/teste-email', function () {
-    Mail::raw('Email de teste', function ($message) {
-        $message->to('teste@exemplo.com')
-                ->subject('Teste Mailpit');
-    });
-
-    return 'Email enviado';
-});
-
+// Limite de 5 tentativas por minuto, por IP, em cada rota
 Route::middleware('guest')->group(function(){
-    Route::post('/api/register', [AuthController::class, 'register']);
-    Route::post('/api/login', [AuthController::class, 'login']);
+    Route::post('/api/register', [AuthController::class, 'register'])->middleware('throttle:5,1,register');
+    Route::post('/api/login', [AuthController::class, 'login'])->middleware('throttle:5,1,login');
 });

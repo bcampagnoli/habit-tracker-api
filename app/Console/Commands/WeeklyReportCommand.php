@@ -53,10 +53,12 @@ class WeeklyReportCommand extends Command
                 h.id as habit_id, 
                 h.title as habit_name, 
                 c.log_date, 
-                case when hl.id is not null then 1 else 0 end completed
+                exists (
+                    select 1 from habit_logs hl 
+                    where hl.habit_id = h.id and DATE(hl.completed_at) = c.log_date
+                ) as completed
             from calendar c 
             cross join habits h 
-            left join habit_logs hl on DATE (hl.completed_at) = c.log_date and hl.habit_id = h.id 
             join users u on h.user_id = u.id
             where u.id = ?
             order by h.id, c.log_date
